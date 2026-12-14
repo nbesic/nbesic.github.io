@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<title>Nikola Besic</title>
+<style>
+:root { --green:#1FA055; --blue:#4682B4; --bg:#f4f4f4; --text:#303b38; --muted:#69756f; --line:#d8ded7; --sidebar-width:260px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; font-size:17px; line-height:1.7; }
+a { color:var(--blue); text-underline-offset:3px; overflow-wrap:anywhere; }
+a:hover { color:#183e35; } a:focus-visible { outline:2px solid #38665e; outline-offset:4px; }
+.sidebar { position:fixed; inset:0 auto 0 0; width:var(--sidebar-width); padding:38px 26px 24px; background:#e9ede7; border-right:1px solid var(--line); overflow-y:auto; display:flex; flex-direction:column; align-items:flex-start; font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; }
+.sidebar img { width:132px; height:132px; object-fit:cover; border-radius:50%; margin-bottom:16px; }
+.sidebar h1 { font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; font-size:26px; font-weight:600; line-height:1.2; margin:0 0 12px; letter-spacing:-.7px; }
+.sidebar h1 i { font-size:17px!important; }
+.sidebar p { font-size:15px; line-height:1.5; margin:8px 0!important; }
+.sidebar .research-lines { color:var(--green); line-height:1.65; }
+.sidebar .research-lines i { font-size:12px; opacity:.65; }
+.sidebar nav { width:100%; margin:28px 0 18px; border-top:1px solid #cbd4cb; padding-top:14px; }
+.sidebar nav a { display:block; padding:7px 10px; margin:3px 0; border-left:2px solid transparent; text-decoration:none; font-size:16px; color:var(--muted); }
+.sidebar nav a.active { color:var(--green); border-left-color:var(--green); font-weight:600; background:#dce5dc; }
+.sidebar nav a i { width:19px; font-size:13px; }
+.sidebar a { color:var(--green); text-decoration:none; }
+.sidebar .socials { display:flex; gap:15px; flex-wrap:wrap; }
+.sidebar .socials i { font-size:23px!important; }
+.sidebar .quote { border-top:1px solid #cbd4cb; padding-top:20px; margin-top:auto!important; font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; font-size:14px; color:var(--muted); }
+.main { margin-left:var(--sidebar-width); max-width:calc(1180px + var(--sidebar-width)); }
+.section { padding:48px clamp(24px,4.5vw,70px) 55px; scroll-margin-top:12px; }
+h2 { font-size:clamp(25px,2.7vw,37px); font-weight:500; line-height:1.25; letter-spacing:-.65px; color:var(--green); margin:0 0 26px; }
+h2 i { font-size:.55em; opacity:.6; vertical-align:middle; }
+.biography p { max-width:79ch; margin:22px 0; }
+.section img.banner,.research-banner { width:100%; height:auto; display:block; }
+.section img.banner { margin:0 0 28px; }
+.research-banner { margin:28px 0 40px; }
+.section-divider { height:1px; background:var(--line); margin:0 clamp(24px,4.5vw,70px); }
+.circle-list { list-style:none; margin:0; padding:0; font-size:15.5px; line-height:1.65; }
+.circle-list > li { position:relative; margin:0; padding:17px 0 17px 43px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.circle-list > li::before { content:attr(data-index); position:absolute; left:0; top:19px; font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.circle-list > li[data-year] { padding-top:65px; }
+.circle-list > li[data-year]::before { top:67px; }
+.circle-list > li[data-year]::after { content:attr(data-year); position:absolute; left:0; top:15px; color:var(--green); font-size:27px; font-weight:500; line-height:1.2; }
+.publications i[style] { color:var(--blue)!important; font-family:'Latin Modern Sans','Computer Modern Sans',Arial,sans-serif; font-size:.91em; }
+.publications span[style] { color:var(--muted)!important; }
+.featured-publication { background:transparent; }
+.featured-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:22px; align-items:center; }
+.featured-top { margin-bottom:18px; }
+.featured-text { border-left:2px solid #8da99a; padding:4px 0 4px 15px; color:var(--green); font-size:17px; line-height:1.6; }
+.featured-text i { font-size:11px; vertical-align:middle; margin-right:4px; }
+.featured-right img { width:100%; height:auto; display:block; mix-blend-mode: multiply; }
+.contact li { margin-bottom:18px; } .contact i { color:var(--green)!important; }
+@media(min-width:1500px) { .main { margin-right:auto; } }
+@media(max-width:850px) { .sidebar { position:relative; width:auto; padding:24px; border-right:0; border-bottom:1px solid var(--line); align-items:center; text-align:center; } .sidebar img { width:100px; height:100px; } .sidebar nav { display:flex; justify-content:center; flex-wrap:wrap; margin:15px 0 5px; } .sidebar nav a { border-left:0; border-bottom:2px solid transparent; } .sidebar nav a.active { border-bottom-color:var(--green); } .sidebar .quote { margin-top:12px!important; } .main { margin-left:0; } .section { padding-top:30px; padding-bottom:35px; } }
+@media(max-width:650px) { .featured-grid { grid-template-columns:1fr; gap:15px; } .circle-list > li { padding-left:30px; } body { font-size:16px; } .sidebar nav a { font-size:14px; padding:6px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Second editorial pass */
+.sidebar { background:#e4eae3; border-top:5px solid #38594e; padding-top:32px; }
+.sidebar h1 { font-size:29px; }
+.sidebar img { width:138px; height:138px; }
+.sidebar nav a { transition:background .15s,color .15s; }
+.sidebar nav a:hover { background:#d8e2d8; color:var(--green); }
+.sidebar .socials { gap:13px; }
+.sidebar .quote { line-height:1.65; }
+.circle-list > li.featured-publication { padding-bottom:30px; }
+.featured-grid { align-items:start; gap:28px; }
+.featured-text { border-left:2px solid #8da99a; padding:8px 0 8px 16px; font-size:18px; line-height:1.55; }
+.featured-right { align-self:center; }
+.featured-right img { max-height:440px; object-fit:contain; }
+@media(max-width:850px) { .sidebar { padding-top:24px; } .sidebar img { width:108px; height:108px; } }
+@media(max-width:650px) { .featured-grid { gap:18px; } .featured-text { font-size:17px; } }
+
+/* Original colour identity, editorial layout */
+.sidebar { background:var(--green); color:#102d20; border-top:0; border-right:0; }
+.sidebar h1,.sidebar .research-lines,.sidebar a,.sidebar .quote { color:#102d20; }
+.sidebar nav,.sidebar .quote { border-color:rgba(16,45,32,.25); }
+.sidebar nav a { color:#102d20; }
+.sidebar nav a.active,.sidebar nav a:hover { color:#102d20; background:rgba(255,255,255,.28); border-color:#102d20; }
+.sidebar .research-lines i { opacity:.85; }
+h2,.circle-list > li[data-year]::after,.featured-text { color:#376b96; }
+.featured-text { border-left-color:var(--blue); }
+.contact i { color:var(--blue)!important; }
+a:hover { color:#28577d; }
+</style>
+<link href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css" rel="stylesheet"/></head>
+<body>
+<div class="sidebar">
+<img alt="Your Photo" src="images/new_profil.jpeg"/>
+<h1>Nikola Besic   <a aria-label="ORCID" href="https://orcid.org/0000-0002-2597-4042" rel="noopener noreferrer" target="_blank"><i class="fab fa-orcid" style="font-size:24px"></i></a></h1>
+<p class="research-lines" style="margin: 5px;">
+<i class="fa-solid fa-satellite"></i> Remote sensing <i class="fas fa-satellite-dish"></i><br/>
+<i class="fa-solid fa-map"></i> Spatial modeling <i class="fas fa-globe"></i><br/>
+<i class="fa-solid fa-tree"></i> C cycle <i class="fas fa-sync-alt"></i></p>
+<p style="margin: 5px;">@LIF, Géodata Paris - IGN</p>
+<nav>
+<a href="#home"><i class="fas fa-smile"></i> Home</a>
+<a href="#research"><i class="fa-solid fa-lightbulb"></i> Research <i class="fas fa-question-circle"></i>s</a>
+<a href="#publications"><i class="fas fa-file-alt"></i> Publications</a>
+<a href="#contact"><i class="fas fa-hand-paper"></i> Contact</a>
+</nav>
+<p class="socials">
+<a aria-label="Google Scholar" href="https://scholar.google.fr/citations?user=gztS0AIAAAAJ&amp;hl=fr" rel="noopener noreferrer" target="_blank"><i class="fa fa-graduation-cap" style="font-size:36px"></i></a>  
+            <a aria-label="LinkedIn" href="https://linkedin.com/in/nikola-besic" rel="noopener noreferrer" target="_blank"><i class="fab fa-linkedin" style="font-size:36px"></i></a>  
+            <a aria-label="ResearchGate" href="https://www.researchgate.net/profile/Nikola-Besic" rel="noopener noreferrer" target="_blank"><i class="fab fa-researchgate" style="font-size:36px"></i></a>  
+            <a aria-label="Bluesky" href="https://bsky.app/profile/nikobesic.bsky.social" rel="noopener noreferrer" target="_blank"><i class="fab fa-square-bluesky" style="font-size:36px"></i></a>
+</p>
+<p class="quote" style="margin: 5px;"><i>"Tant il est peu et de réussites faciles, et d'échecs définitifs." <br/> (M. Proust)</i></p>
+</div>
+<main class="main">
+<section class="section" id="home">
+<div class="biography">
+<h2>Hi folks, this is my personal academic page <i class="fas fa-smile"></i></h2>
+</div>
+<img alt="16:9 Picture" class="banner" src="images/IMG_8932.JPEG"/>
+<div class="biography">
+<p>
+                    I earned my PhD in remote sensing from L’Université Grenoble-Alpes, following my tenure at GIPSA-lab in Grenoble,
+                    France. Subsequently, I served as a postdoctoral researcher at the Environmental Remote Sensing Laboratory of the
+                    École Polytechnique Fédérale de Lausanne (EPFL) in Switzerland, and collaborated with the Radar, Satellites,
+                    and Nowcasting group at MeteoSwiss in Locarno, Switzerland. My academic journey also includes positions at the
+                    Centre for Radar Meteorology (Météo-France) in Toulouse, France, and at AgroParisTech in Nancy, France,
+                    prior to my current role at the French National Mapping Agency (IGN).
+                </p>
+<p>
+                    I am a specialist in environmental remote sensing and spatial modeling. Methodologically, my work focuses on the optimal fusion of data from various remote sensing sensors,
+                    the modeling of relationships between spatial data and environmental variables using statistical and artificial intelligence (AI) methods, and the quantification of uncertainties
+                    associated with spatial estimates and predictions. Thematically, after working on the cryosphere and the atmosphere, I now focus on forest ecosystems.
+                    Given their crucial role in carbon sequestration, climate change adaptation, and the provision of other ecosystem services,
+                    I am particularly interested in their long-term spatio-temporal monitoring - which is essential for better understanding and enhancing these dynamics.
+                </p>
+</div>
+</section>
+<div class="section-divider"></div>
+<section class="section" id="research">
+<div class="research">
+<h2>Here are a few of the research questions that have shaped my work <i class="fa-solid fa-lightbulb"></i></h2>
+</div>
+<img alt="Forest research" class="research-banner" loading="lazy" src="images/foret.jpg"/>
+<img alt="Atmosphere research" class="research-banner" loading="lazy" src="images/atmosphere.jpg"/>
+<img alt="Cryosphere research" class="research-banner" loading="lazy" src="images/glace.jpg"/>
+</section>
+<div class="section-divider"></div>
+<section class="section" id="publications">
+<div class="publications">
+<h2>Here are the most important publications I have worked on <i class="fas fa-file-alt"></i></h2>
+</div>
+<img alt="16:9 Picture" class="banner" loading="lazy" src="images/IMG_7352.JPEG"/>
+<div class="publications">
+<ol class="circle-list" id="reversed-list">
+<li data-group="2026" data-index="38" data-year="2026"><i style="color:#4682B4;">[PREPRINT]</i> <span style="color:#909090;">A. Pellissier-Tanon, Y. Xu, F. Ritter, <b>N. Besic</b>, and P. Ciais,
+                        “Species- and region-specific growth curves, forest age (2020), and disturbance trends for French forests at 30 m resolution,” <i>Earth System Science Data Discussions</i>, 2026.
+                        DOI: <a href="https://doi.org/10.5194/essd-2026-864" rel="noopener noreferrer" target="_blank">10.5194/essd-2026-864</a>. (undergoing review)</span><br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="37"><i style="color:#4682B4;">[PREPRINT]</i> <span style="color:#909090;"><b>N. Besic</b>, P. Ciais, F. Li, R. Jackson, K. Yuan, S. Peng, B. Poulter, Z. Zhang, and Q. Zhu,
+                        “Beyond the simple mean: a way to improve multi-model bottom-up wetland CH4 estimates?,” EGUsphere (undergoing review at <i>Geoscientific Model Development</i>), 2026.
+                        DOI: <a href="https://doi.org/10.5194/egusphere-2026-2604" rel="noopener noreferrer" target="_blank">10.5194/egusphere-2026-2604</a>.</span><br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="36">S. Behloul, <b>N. Besic</b>, S. Hancock, C. Vega, S. Durrieu, J.-P. Renaud, I. Fayad, and P. Ciais,
+                        “Optimizing GEDI Simulator Configuration for European Temperate Forests,” <i>Earth and Space Science</i>, vol. 13, no. 12, 2026.
+                        DOI: <a href="https://doi.org/10.1029/2026EA005367" rel="noopener noreferrer" target="_blank">10.1029/2026EA005367</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="35">Y. Su, <b>N. Besic</b>, X. Zhang, Y. Xu, S. Francini, G. D’Amico, G. Chirici, M. Schwartz, I. Fayad, S. Brood, A. Pellissier-tanon, 
+                        K. Yu, H. Chen, S. Chen, A. d’Aspremont, and P. Ciais, “Annual canopy height mapping in Italy from Landsat and multi-source LiDAR for disturbance and recovery monitoring,” 
+                        <i>Ecological Informatics</i>, Vol. 99, 2026. 
+                        DOI: <a href="https://doi.org/10.1016/j.ecoinf.2026.104036" rel="noopener noreferrer" target="_blank">10.1016/j.ecoinf.2026.104036</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="34">M. Schwartz, F. Fogel, <b>N. Besic</b>, D. Robert, L. Geist, J.-P. Renaud, J.-M. Monnet, C. Mosig, C. Vega, A. d’Aspremont,
+                        L. Landrieu, and P. Ciais, “FORMSpoT: Revealing Fine-Scale Forest Disturbances from Nation-Wide 1.5 m Forest Canopy Height Time Series,” 
+                        <i>Remote Sensing of Environment</i>, Vol. 346, 2026.
+                        DOI: <a href="https://doi.org/10.1016/j.rse.2026.115631" rel="noopener noreferrer" target="_blank">10.1016/j.rse.2026.115631</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="33">I. Onwunji, C. Vega, S. Durrieu, L. Korhonen, T. Tokola, A. Massey, T. Cordonnier, O. Bouriaud, <b>N. Besic</b>, S. Behloul, and J.-P. Renaud,
+                        “Leveraging GEDI and NFI to inform on forest productivity at the level of the management units,” <i>Annals of Forest Science</i>, vol. 83, no. 1, 2026.
+                        DOI: <a href="https://doi.org/10.1186/s13595-026-01358-2" rel="noopener noreferrer" target="_blank">10.1186/s13595-026-01358-2</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="32">Y. Su, Y. Xu, X. Zhang, D. Makowski, A. Pellissier-Tanon, S. Francini, T. Shi, K. Yu, S. Liu, H. Chen, H. Li, J. Chang, S. Chen,
+                        C. Yin, <b>N. Besic</b>, M. Brandt, A. Viana-Soto, K. Kowalski, C. Senf, A. d’Aspremont, and P. Ciais,
+                        “Disturbance characteristics and forest properties regulate surface warming and recovery across Europe,” <i>Nature Geoscience</i>, 2026. 
+                        DOI: <a href="https://doi.org/10.1038/s41561-026-02071-5" rel="noopener noreferrer" target="_blank">10.1038/s41561-026-02071-5</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="31">R. Pouysegur, K. Fujisaki, L. Boulonne, <b>N. Besic</b>, C. Vega, F. Caroulle, and F.-X. de Saintonge,
+                        “Forest stand descriptions from the French Soil Quality Monitoring Network: repeated surveys (2006–2024) and documented
+                        silvicultural management,” <i>Annals of Forest Science</i>, vol. 83, no. 39, 2026. DOI: <a href=" https://doi.org/10.1186/s13595-026-01353-7" rel="noopener noreferrer" target="_blank">10.1186/s13595-026-01353-7</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="30">P. Ciais, S. Peng, J. Chang, F. Li, Q. Zhu, K. Yuan, G. Hugelius, H. Li, Y. Cai, F. Chevallier, K. Tibrewal, E. A. Kort,
+                        K. Arndt, J. Watts, B. Buma, <b>N. Besic</b>, P. I. Palmer, H. Cadillo-Quiroz, E. Euskirchen, M. Gondwem, A. Hoyt, R.
+                        Jackson, S. Malone, D. Monteverde, S. Natali, M. Ramonet, C. Rey-Sanchez, L. Sagang, E. Schuur, R. Vargas,
+                        R. Varner, and B. Poulter, “A global methane observation system to reduce uncertainty for anthropogenic and
+                        natural sources and sinks for detecting and attributing climate feedbacks,” 
+                        <i>Advanced Science</i>, 2026. DOI: <a href=" https://doi.org/10.1002/advs.76624" rel="noopener noreferrer" target="_blank">10.1002/advs.76624</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="29">Y. Su, D. Makowski, X. Zhang, S. Liu, K. Yu, Y. Xu, H. Chen, S. Deng, T. Shi, C. Zhou, S. Chen, H. Li, C. Yin, 
+                        <b>N. Besic</b>, M. Brandt, A. d’Aspremont, and P. Ciais, “A remote sensing-based assessment of the cooling effects of urban trees in European cities,” 
+                        <i>NPJ Urban Sustainability</i>,  vol. 6, no. 1, p. 96, Apr. 2026. DOI: <a href="https://doi.org/10.1038/s42949-026-00399-w" rel="noopener noreferrer" target="_blank">10.1038/s42949-026-00399-w</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2026" data-index="28">H. E. Cuny, J.-D. Bontemps, <b>N. Besic</b>, A. Colin, L. Hertzog, A. Le Squin, W. Marchand, C. Vega, and J.-M. Leban,
+                        “Wood density variation in European forest species: drivers and implications for multiscale biomass and carbon assessment in France,” <i>Biogeosciences</i>, 23, 2365–2388, 2026.
+                        DOI: <a href="https://doi.org/10.5194/bg-23-2365-2026" rel="noopener noreferrer" target="_blank">10.5194/bg-23-2365-2026</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2025" data-index="27" data-year="2025">N. Picard, <b>N. Besic</b>, M. Meliho, F. Mortier, J. Sainte-Marie, and M. Legay,
+                        “Bayesian model averaging of climate-dependent forest models using Expectation-Maximization,”
+                        <i>Ecological modelling</i>, Volume 510, 2025. DOI: <a href="https://doi.org/10.1016/j.ecolmodel.2025.111355" rel="noopener noreferrer" target="_blank">10.1016/j.ecolmodel.2025.111355</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.inrae.fr/hal-05307661" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</li>
+<li data-group="2025" data-index="26">M. Schwartz, P. Ciais, E. Sean, A. de Truchis, C. Vega, <b>N. Besic</b>, I. Fayad, J.-P. Wigneron, S. Brood, A. Pellissier-Tanon, J. Pauls, G. Belouze, and Y. Xu,
+                        “Retrieving yearly forest growth from satellite data: A deep learning based approach,”
+                        <i>Remote Sensing of Environment</i>, Vol. 330, 2025. DOI: <a href="https://doi.org/10.1016/j.rse.2025.114959" rel="noopener noreferrer" target="_blank">10.1016/j.rse.2025.114959</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2025" data-index="25">P. Ciais, C. Zhou, P. Schneider, M. Schwartz, <b>N. Besic</b>, C. Vega, and J. Bontemps, “An outlook on the rapid decline
+                        of carbon sequestration in French forests and associated reporting needs,” <i>Comptes Rendus. Géoscience</i>, vol. 358, pp. 27–49, 2025.
+                        DOI: <a href="https://doi.org/10.5802/crgeos.309" rel="noopener noreferrer" target="_blank">10.5802/crgeos.309</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2025" data-index="24">L.-A. Ramirez Parra, J.-P. Renaud, R. Bindner, T. Cordonnier, L. Hertzog, <b>N. Besic</b>, J.-D. Bontemps, and C. Vega,
+                        “Fiabilité des modèles de télédétection établis sur de grands territoires forestiers : une analyse de leur applicabilité à l’échelle locale,”
+                        <i>Revue Forestière Française</i>, 76, 2, 173-185 2025. DOI: <a href="https://doi.org/10.20870/revforfr.2025.9611" rel="noopener noreferrer" target="_blank">10.20870/revforfr.2025.9611</a>. (in French)<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2025" data-index="23">G. Destouet, <b>N. Besic</b>, E. Joetzjer, and M. Cuntz,
+                        “Turbulent transport extraction in time and frequency and the estimation of eddy fluxes at high resolution,” <i>Atmospheric Measurement Techniques</i>,
+                        18, 3193–3215, 2025. DOI: <a href="https://doi.org/10.5194/amt-18-3193-2025" rel="noopener noreferrer" target="_blank">10.5194/amt-18-3193-2025</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li class="publication-item featured-publication" data-group="2025" data-index="22">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, N. Picard, C. Vega, J.-D. Bontemps, L. Hertzog, J.-P. Renaud, F. Fogel, M. Schwartz, A. Pellissier-Tanon,
+                                G. Destouet, F. Mortier, M. Planells-Rodriguez, and P. Ciais, “Remote sensing-based forest canopy height mapping: some models are useful,
+                                but might they provide us with even more insights when combined?,” <i>Geoscientific Model Development</i>, 18, 337–359, 2025. DOI:
+                                <a href="https://doi.org/10.5194/gmd-18-337-2025" rel="noopener noreferrer" target="_blank">10.5194/gmd-18-337-2025</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Reliable mapping of forest attributes requires not only combining complementary remote sensing approaches but also explicitly quantifying
+                                the uncertainty associated with spatial predictions. Ensemble modelling provides a natural framework for achieving both objectives.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_BMA_H.jpg"/>
+</div>
+</div>
+</li>
+<li data-group="2025" data-index="21">Y. Su, M. Schwartz, I. Fayad, M. Garcia, M. Zavala, J. Tĳerin-Trivino, J. Astigarraga, V. Cruz-Alonso, S. Liu, X. Zhang,
+                        S. Chen, F. Ritter, <b>N. Besic</b>, A. d’Aspremont, and P. Ciais, “Canopy height and biomass distribution across the forests
+                        of Iberian peninsula,” <i>Nature Research - Scientific Data</i>, 12, 678, 2025. DOI: <a href="https://doi.org/10.1038/s41597-025-05021-9" rel="noopener noreferrer" target="_blank">10.1038/s41597-025-05021-9</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2025" data-index="20">F. Fogel, Y. Perron, <b>N. Besic</b>, L. Saint-André, A. Pellissier-Tanon, M. Schwartz, T. Boudras,
+                        I. Fayad, A. d'Aspremont, L. Landrieu, and P. Ciais, “Open-Canopy: Towards Very High Resolution Forest Monitoring,”
+                        <i>IEEE/CVF Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR)</i>, pp. 1395-1406, 2025. DOI: <a href="https://doi.org/10.1109/CVPR52734.2025.00138" rel="noopener noreferrer" target="_blank">10.1109/CVPR52734.2025.00138</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> <a href="https://openaccess.thecvf.com/content/CVPR2025/html/Fogel_Open-Canopy_Towards_Very_High_Resolution_Forest_Monitoring_CVPR_2025_paper.html" rel="noopener noreferrer" target="_blank">CVF link</a>)</i>
+</li>
+<li class="publication-item featured-publication" data-group="2024" data-index="19" data-year="2024">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, S. Durrieu, A. Schleich, and C. Vega, “Using structural class pairing to address the spatial mismatch
+                                between GEDI measurements and NFI plots,” <i>IEEE Journal of Selected Topics in Applied Earth Observations and
+                                Remote Sensing</i>, vol. 17, pp. 12 854–12 867, 2024. DOI: <a href="https://doi.org/10.1109/JSTARS.2024.3425431" rel="noopener noreferrer" target="_blank">10.1109/JSTARS.2024.3425431</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Simple allometric relationships between canopy height and biomass or carbon are often insufficient to capture 
+                                forest structural complexity. Exploiting the full vertical information contained in lidar profiles, including 
+                                lower canopy layers, enables a more robust characterization of aboveground carbon and provides the foundation 
+                                for developing more accurate and generalizable forest carbon estimates.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_GEDI_IFN.jpg"/>
+</div>
+</div>
+</li>
+<li class="publication-item featured-publication" data-group="2023" data-index="18" data-year="2023">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, N. Picard, J. Sainte-Marie, M. Meliho, C. Piedallu, and M. Legay, “A novel framework and a new
+                                score for the comparative analysis of forest models accounting for the impact of climate change,” <i>Journal
+                                of Agricultural, Biological and Environmental Statistics</i>, vol. 29, no. 1, pp. 73–91, 2023.
+                                DOI: <a href="https://doi.org/10.1007/s13253-023-00557-y" rel="noopener noreferrer" target="_blank">10.1007/s13253-023-00557-y</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.science/hal-04518775" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Comparing models in environmental rather than geographic space provides a new perspective on the complementarity between 
+                                mechanistic and observation-based approaches, highlighting how they capture different aspects of ecosystem responses across scales.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_MODADAPT.jpg"/>
+</div>
+</div>
+</li>
+<li data-group="2021" data-index="17" data-year="2021">J. Gehring, A. Ferrone, A.-C. Billault-Roux, <b>N. Besic</b>, K. D. Ahn, G. Lee, and A. Berne, “Radar and groundlevel
+                        measurements of precipitation collected by the École Polytechnique Fédérale de Lausanne during the
+                        International Collaborative Experiments for Pyeongchang 2018 Olympic and Paralympic winter games,” <i>Earth
+                        System Science Data</i>, vol. 13, no. 2, pp. 417–433, 2021. DOI: <a href="https://doi.org/10.5194/essd-13-417-2021" rel="noopener noreferrer" target="_blank">10.5194/essd-13-417-2021</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2020" data-index="16" data-year="2020">J. Gehring, A. Oertel, É. Vignon, N. Jullien, <b>N. Besic</b>, and A. Berne, “Microphysics and dynamics of snowfall
+                        associated with a warm conveyor belt over Korea,” <i>Atmospheric Chemistry and Physics</i>, vol. 20, no. 12, pp. 7373–7392, 2020.
+                        DOI: <a href="https://doi.org/10.5194/acp-20-7373-2020" rel="noopener noreferrer" target="_blank">10.5194/acp-20-7373-2020</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2020" data-index="15">A. Sunjerga, M. Rubinstein, N. Pineda, A. Mostajabi, M. Azadifar, D. Romero, O. Van der Velde, J. Montanya,
+                        J. Figueras i Ventura, <b>N. Besic</b>, J. Grazioli, A. Hering, U. Germann, G. Diendorfer, and F. Rachidi, “LMA
+                        observations of upward lightning flashes at the Säntis tower initiated by nearby lightning activity,” <i>Electric
+                        Power Systems Research</i>, vol. 181, p. 106 067, 2020, issn: 0378-7796. DOI: <a href="https://doi.org/10.1016/j.epsr.2019.106067" rel="noopener noreferrer" target="_blank">10.1016/j.epsr.2019.106067</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2019" data-index="14" data-year="2019">J. Figueras i Ventura, N. Pineda, <b>N. Besic</b>, J. Grazioli, A. Hering, O. A. van der Velde, D. Romero, A. Sunjerga,
+                        A. Mostajabi, M. Azadifar, M. Rubinstein, J. Montanyà, U. Germann, and F. Rachidi, “Analysis of the lightning
+                        production of convective cells,” <i>Atmospheric Measurement Techniques</i>, vol. 12, no. 10, pp. 5573–5591, 2019.
+                        DOI: <a href="https://doi.org/10.5194/amt-12-5573-2019" rel="noopener noreferrer" target="_blank">10.5194/amt-12-5573-2019</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2019" data-index="13">J. Figueras i Ventura, N. Pineda, <b>N. Besic</b>, J. Grazioli, A. Hering, O. A. van der Velde, D. Romero, A. Sunjerga, A.
+                        Mostajabi, M. Azadifar, M. Rubinstein, J. Montanyà, U. Germann, and F. Rachidi, “Polarimetric radar characteristics
+                        of lightning initiation and propagating channels,” <i>Atmospheric Measurement Techniques</i>, vol. 12,
+                        no. 5, pp. 2881–2911, 2019. DOI: <a href="https://doi.org/10.5194/amt-12-2881-2019" rel="noopener noreferrer" target="_blank">10.5194/amt-12-2881-2019</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2019" data-index="12">N. Pineda, J. Figueras i Ventura, D. Romero, A. Mostajabi, M. Azadifar, A. Sunjerga, F. Rachidi, M. Rubinstein,
+                        J. Montanyà, O. van der Velde, P. Altube, <b>N. Besic</b>, J. Grazioli, U. Germann, and E. R. Williams, “Meteorological
+                        aspects of self-initiated upward lightning at the Säntis tower (Switzerland),” <i>Journal of Geophysical Research:
+                        Atmospheres</i>, vol. 124, no. 24, pp. 14 162–14 183, 2019. DOI: <a href="https://doi.org/10.1029/2019JD030834" rel="noopener noreferrer" target="_blank">10.1029/2019JD030834</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2019" data-index="11">É. Vignon, <b>N. Besic</b>, N. Jullien, J. Gehring, and A. Berne, “Microphysics of snowfall over coastal East Antarctica
+                        simulated by Polar WRF and observed by radar,” <i>Journal of Geophysical Research: Atmospheres</i>, vol. 124, no. 21,
+                        pp. 11 452–11 476, 2019. DOI: <a href="https://doi.org/10.1029/2019JD031028" rel="noopener noreferrer" target="_blank">10.1029/2019JD031028</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li class="publication-item featured-publication" data-group="2018" data-index="10" data-year="2018">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, J. Gehring, C. Praz, J. Figueras i Ventura, J. Grazioli, M. Gabella, U. Germann, and A. Berne, “Unraveling
+                                hydrometeor mixtures in polarimetric radar measurements,” <i>Atmospheric Measurement Techniques</i>,
+                                vol. 11, no. 8, pp. 4847–4866, 2018. DOI: <a href="https://doi.org/10.5194/amt-11-4847-2018" rel="noopener noreferrer" target="_blank">10.5194/amt-11-4847-2018</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Statistical methods should be anchored in physical understanding. By building on radar signal physics and scattering mechanisms, this work 
+                                illustrates how statistical models can remain consistent with the underlying physical processes.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_UNMIX.jpg"/>
+</div>
+</div>
+</li>
+<li data-group="2018" data-index="9">F. Gerber, <b>N. Besic</b>, V. Sharma, R. Mott, M. Daniels, M. Gabella, A. Berne, U. Germann, and M. Lehning,
+                        “Spatial variability in snowprecipitation and accumulation in COSMO–WRF simulations and radar estimations
+                        over complex terrain,” <i>The Cryosphere</i>, vol. 12, no. 10, pp. 3137–3160, 2018. DOI: <a href="https://doi.org/10.5194/tc-12-3137-2018" rel="noopener noreferrer" target="_blank">10.5194/tc-12-3137-2018</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2018" data-index="8">S. Trefalt, A. Martynov, H. Barras, <b>N. Besic</b>, A. Hering, S. Lenggenhager, P. Noti, M. Röthlisberger, S. Schemm,
+                        U. Germann, and O. Martius, “A severe hail storm in complex topography in Switzerland - observations and
+                        processes,” <i>Atmospheric Research</i>, vol. 209, pp. 76–94, 2018, issn: 0169-8095. DOI: <a href="https://doi.org/10.1016/j.atmosres.2018.03.007" rel="noopener noreferrer" target="_blank">10.1016/j.atmosres.2018.03.007</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li data-group="2017" data-index="7" data-year="2017">D. Nerini, <b>N. Besic</b>, I. Sideris, U. Germann, and L. Foresti, “A non-stationary stochastic ensemble generator
+                        for radar rainfall fields based on the short-space Fourier transform,” <i>Hydrology and Earth System Sciences</i>,
+                        vol. 21, no. 6, pp. 2777–2797, 2017. DOI: <a href="https://doi.org/10.5194/hess-21-2777-2017" rel="noopener noreferrer" target="_blank">10.5194/hess-21-2777-2017</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</li>
+<li class="publication-item featured-publication" data-group="2016" data-index="6" data-year="2016">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, J. Figueras i Ventura, J. Grazioli, M. Gabella, U. Germann, and A. Berne, “Hydrometeor classification
+                                through statistical clustering of polarimetric radar measurements: a semi-supervised approach,”
+                                <i>Atmospheric Measurement Techniques</i>, vol. 9, no. 9, pp. 4425–4445, 2016. DOI: <a href="https://doi.org/10.5194/amt-9-4425-2016" rel="noopener noreferrer" target="_blank">10.5194/amt-9-4425-2016</a>.<br/>
+<i style="color:#4682B4;">Open access (pdf <i class="fa-solid fa-arrow-right"></i> DOI link)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Combining learning-based approaches with physical knowledge can improve the performance of remote sensing models. 
+                                Integrating physical understanding with data-driven learning leads to more robust inference of key environmental variables.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_HYDRO.jpg"/>
+</div>
+</div>
+</li>
+<li data-group="2016" data-index="5">L. Pralon, G. Vasile, M. DallaMura, J. Chanussot, and <b>N. Besic</b>, “Evaluation of ICA-based ICTD for PoLSAR data
+                        analysis using a sliding window approach: Convergence rate, Gaussian sources, and spatial correlation,” <i>IEEE
+                        Transactions on Geoscience and Remote Sensing</i>, vol. 54, no. 7, pp. 4262–4271, 2016. DOI: <a href="https://doi.org/10.1109/TGRS.2016.2538900" rel="noopener noreferrer" target="_blank">10.1109/TGRS.2016.2538900</a>.</li>
+<li class="publication-item featured-publication" data-group="2015" data-index="4" data-year="2015">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, G. Vasile, J. Chanussot, and S. Stankovic, “Polarimetric incoherent target decomposition by means
+                                of independent component analysis,” <i>IEEE Transactions on Geoscience and Remote Sensing</i>, vol. 53, no. 3,
+                                pp. 1236–1247, 2015. DOI: <a href="https://doi.org/10.1109/TGRS.2014.2336381" rel="noopener noreferrer" target="_blank">10.1109/TGRS.2014.2336381</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.science/hal-01023169" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Physically interpretable information should be extracted before any modelling step, keeping signal processing at the core of the analysis. 
+                                This approach emphasizes interpretability and physical consistency over purely black-box solutions.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_POLSAR.jpg"/>
+</div>
+</div>
+</li>
+<li class="publication-item featured-publication" data-group="2015" data-index="3">
+<div class="featured-grid">
+<!-- LEFT COLUMN -->
+<div class="featured-left">
+<div class="featured-top">
+<b>N. Besic</b>, G. Vasile, J.-P. Dedieu, J. Chanussot, and S. Stankovic, “Stochastic approach in wet snow detection
+                                using multitemporal SAR data,” <i>IEEE Geoscience and Remote Sensing Letters</i>, vol. 12, no. 2, pp. 244–248, 2015.
+                                DOI: <a href="https://doi.org/10.1109/LGRS.2014.2334355" rel="noopener noreferrer" target="_blank">10.1109/LGRS.2014.2334355</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.science/hal-01023156" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</div>
+<div class="featured-text">
+<i aria-hidden="true" class="fa-solid fa-quote-left"></i> Remote sensing should explicitly account for uncertainty. By combining radar signal physics with observational variability,
+                                this probabilistic framework propagates uncertainty throughout the entire estimation chain and produces probabilistic rather than deterministic maps.
+                            </div>
+</div>
+<!-- RIGHT COLUMN -->
+<div class="featured-right">
+<img alt="Paper figure" loading="lazy" src="images/fig_SNOW.jpg"/>
+</div>
+</div>
+</li>
+<li data-group="2014" data-index="2" data-year="2014"><b>N. Besic</b>, G. Vasile, A. Anghel, T.-I. Petrut, C. Ioana, S. Stankovic, A. Girard, and G. d’Urso, “Zernike ultrasonic
+                        tomography for fluid velocity imaging based on pipeline intrusive time-of-flight measurements,” <i>IEEE
+                        Transactions on Ultrasonics, Ferroelectrics, and Frequency Control</i>, vol. 61, no. 11, pp. 1846–1855, 2014. DOI:
+                        <a href="https://doi.org/10.1109/TUFFC.2014.006515" rel="noopener noreferrer" target="_blank">10.1109/TUFFC.2014.006515</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.science/hal-01081162" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</li>
+<li data-group="2014" data-index="1"><b>N. Besic</b>, G. Vasile, F. Gottardi, J. Gailhard, A. Girard, and G. d’Urso, “Calibration of a distributed SWE model
+                        using MODIS snow cover maps and in situ measurements,” <i>Remote Sensing Letters</i>, vol. 5, no. 3, pp. 230–239,
+                        2014. DOI: <a href="https://doi.org/10.1080/2150704X.2014.897399" rel="noopener noreferrer" target="_blank">10.1080/2150704X.2014.897399</a>.<br/>
+<i style="color:#4682B4;">Postprint available (<a href="https://hal.science/hal-00961836" rel="noopener noreferrer" target="_blank">pdf</a>)</i>
+</li>
+</ol>
+</div>
+</section>
+<div class="section-divider"></div>
+<section class="section" id="contact">
+<div class="contact">
+<h2>Please contact me if you think we could do some science together <i class="fas fa-hand-paper"></i></h2>
+</div>
+<img alt="16:9 Picture" class="banner" loading="lazy" src="images/IMG_8438.JPEG"/>
+<div class="contact">
+<ul class="fa-ul">
+<li><span class="fa-li"><i class="fa fa-envelope" style="font-size:24px; color:#4682B4"></i></span> nikola.besic [at] ign.fr <br/>
+                    n.m.besic [at] gmail.com </li>
+<li><span class="fa-li"><i class="fa fa-map-marker" style="font-size:24px; color:#4682B4"></i></span> LIF, Géodata Paris - IGN <br/>
+                    14 Rue Girardet<br/>
+                    54000 Nancy<br/>
+                    France</li>
+</ul>
+</div>
+</section>
+</main>
+<script>
+        const list = document.getElementById('reversed-list');
+        const items = list.getElementsByTagName('li');
+        const itemCount = items.length;
+
+        for (let i = 0; i < itemCount; i++) {
+            items[i].setAttribute('data-index', itemCount - i);
+        }
+    </script>
+<script>
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.sidebar nav a');
+
+        function updateActiveSection() {
+            let current = 'home';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveSection);
+        window.addEventListener('load', updateActiveSection);
+    </script>
+</body>
+</html>
