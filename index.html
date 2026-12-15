@@ -110,7 +110,11 @@ a:hover { color:#28577d; }
 .research-map { mix-blend-mode: normal; grid-area: auto; }
 .research-characters { grid-area: auto; justify-content: center; align-items: end; gap: 12px; margin-top: 6px; }
 .research-characters img { height: clamp(72px, 9vw, 117px); width: auto; max-width: 40%; object-fit: contain; }
-.research-sensor { margin-top: 2px; }
+.research-sensor {
+    margin-top: -8%;
+    position: relative;
+    z-index: 2;
+}
 @media(max-width:700px) { .research-characters img { height: 90px; } }
 
 /* Characters over northern Europe, above the research locations */
